@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 / 12 — A December Miracle for Maya</title>
+    <!-- Luxury Editorial & Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#1B0309',
+                            900: '#2B050F',
+                            800: '#3B0816',
+                            700: '#4A0A1B',
+                            600: '#640E25',
+                            500: '#821431',
+                        },
+                        gold: {
+                            100: '#FBF5DF',
+                            200: '#F3E5AB',
+                            400: '#E5C17B',
+                            500: '#D4AF37',
+                            600: '#B08D26',
+                        },
+                        blush: {
+                            50: '#F8E8EC',
+                            100: '#F2D5DC',
+                            200: '#E6B8C3',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Core Luxury Velvet Background & Scrollbar */
+        body {
+            background-color: #2B050F;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(100, 14, 37, 0.72) 0%, rgba(43, 5, 15, 0.96) 55%, #1B0309 100%),
+                radial-gradient(circle at 85% 30%, rgba(229, 193, 123, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(74, 10, 27, 0.38) 0%, transparent 50%);
+            color: #F8E8EC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1B0309;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #E5C17B, #640E25);
+            border-radius: 9999px;
+        }
+
+        /* GPU-Friendly Gold Foil Shimmer Typography */
+        @keyframes goldShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gold-foil {
+            background: linear-gradient(120deg, #F3E5AB 0%, #E5C17B 30%, #FFF8DC 50%, #E5C17B 70%, #B08D26 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 7s ease-in-out infinite;
+        }
+
+        /* Glassmorphism Velvet Card */
+        .velvet-card {
+            background: linear-gradient(145deg, rgba(74, 10, 27, 0.76) 0%, rgba(27, 3, 9, 0.88) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 193, 123, 0.28);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(243, 229, 171, 0.14);
+        }
+
+        /* 3D Flip Card Mechanics (GPU Accelerated) */
+        .perspective-1000 {
+            perspective: 1100px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Single Unified Hardware-Accelerated Canvas */
+        #masterCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Ornamental Divider */
+        .ornament-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(229, 193, 123, 0.6), transparent);
+        }
+
+        /* Twinkling Fairy Light Bulbs */
+        @keyframes fairyTwinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+        .fairy-bulb {
+            animation: fairyTwinkle 3.2s infinite ease-in-out;
+            will-change: opacity, transform;
+        }
+
+        /* Animated Music Box Equalizer Bars */
+        @keyframes eqDance {
+            0%, 100% { transform: scaleY(0.32); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eqDance 0.8s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        /* Candlelight Halo & Wax Seal Shimmer */
+        @keyframes candlePulse {
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.06); }
+        }
+        .candle-halo {
+            animation: candlePulse 4.5s infinite ease-in-out;
+            will-change: opacity, transform;
+        }
+        .wax-seal {
+            background: radial-gradient(circle at 32% 28%, #9E1B3B 0%, #640E25 58%, #3B0816 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(243, 229, 171, 0.45), 0 0 0 2px rgba(229, 193, 123, 0.45);
+        }
+        .envelope-note {
+            transition: max-height 0.55s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.45s ease, margin-top 0.45s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .envelope-card.open .envelope-note {
+            max-height: 360px;
+            opacity: 1;
+            margin-top: 1.25rem;
+        }
+        .envelope-card.open .wax-seal {
+            transform: scale(0.92) rotate(-8deg);
+        }
+
+        /* Print Styling for VIP Date Pass */
+        @media print {
+            body * { visibility: hidden; }
+            #dateNightPass, #dateNightPass * { visibility: visible; }
+            #dateNightPass {
+                position: fixed;
+                inset: 2rem;
+                margin: auto;
+                max-width: 540px;
+                height: fit-content;
+                background: #2B050F !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-gold-400 selection:text-burgundy-950 antialiased">
+
+    <!-- Single Unified 60fps Canvas: Snowflakes, Candle Bokeh, Rose Petals, Touch Sparkles & Finale Burst -->
+    <canvas id="masterCanvas"></canvas>
+
+    <!-- Delicate Botanical Holly, Mistletoe & Twinkling Fairy Light Header Arch -->
+    <div class="fixed top-0 inset-x-0 z-20 pointer-events-none overflow-hidden flex justify-center">
+        <svg class="w-full max-w-6xl h-20 sm:h-24 opacity-95" viewBox="0 0 1200 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Draped Champagne Gold Garland -->
+            <path d="M-20 4 Q 300 72, 600 22 Q 900 72, 1220 4" stroke="url(#goldGarland)" stroke-width="1.3" stroke-opacity="0.7"/>
+            <path d="M-20 12 Q 300 54, 600 14 Q 900 54, 1220 12" stroke="url(#goldGarland)" stroke-width="0.8" stroke-dasharray="4 6" stroke-opacity="0.55"/>
+
+            <!-- Left Corner Frosted Gold Holly Leaves & Ruby Berries -->
+            <g transform="translate(24, 10)">
+                <path d="M0 10 C12 2, 26 4, 34 14 C24 18, 12 18, 0 10 Z" fill="#E5C17B" fill-opacity="0.45" stroke="#F3E5AB" stroke-width="0.9"/>
+                <path d="M6 18 C14 28, 28 30, 38 22 C28 16, 16 14, 6 18 Z" fill="#D4AF37" fill-opacity="0.38" stroke="#F3E5AB" stroke-width="0.9"/>
+                <circle cx="35" cy="17" r="3.2" fill="#9E1B3B" stroke="#F3E5AB" stroke-width="0.7"/>
+                <circle cx="40" cy="12" r="2.7" fill="#821431" stroke="#F3E5AB" stroke-width="0.7"/>
+                <circle cx="40" cy="22" r="2.7" fill="#821431" stroke="#F3E5AB" stroke-width="0.7"/>
+            </g>
+
+            <!-- Right Corner Frosted Gold Holly Leaves & Ruby Berries -->
+            <g transform="translate(1176, 10) scale(-1, 1)">
+                <path d="M0 10 C12 2, 26 4, 34 14 C24 18, 12 18, 0 10 Z" fill="#E5C17B" fill-opacity="0.45" stroke="#F3E5AB" stroke-width="0.9"/>
+                <path d="M6 18 C14 28, 28 30, 38 22 C28 16, 16 14, 6 18 Z" fill="#D4AF37" fill-opacity="0.38" stroke="#F3E5AB" stroke-width="0.9"/>
+                <circle cx="35" cy="17" r="3.2" fill="#9E1B3B" stroke="#F3E5AB" stroke-width="0.7"/>
+                <circle cx="40" cy="12" r="2.7" fill="#821431" stroke="#F3E5AB" stroke-width="0.7"/>
+                <circle cx="40" cy="22" r="2.7" fill="#821431" stroke="#F3E5AB" stroke-width="0.7"/>
+            </g>
+
+            <!-- Center Mistletoe Sprig & Pearl Berries -->
+            <g transform="translate(600, 22)">
+                <path d="M0 0 C-14 6, -24 16, -20 26 C-10 22, -4 12, 0 0 Z" fill="#E5C17B" fill-opacity="0.4" stroke="#F3E5AB" stroke-width="0.9"/>
+                <path d="M0 0 C14 6, 24 16, 20 26 C10 22, 4 12, 0 0 Z" fill="#E5C17B" fill-opacity="0.4" stroke="#F3E5AB" stroke-width="0.9"/>
+                <circle cx="-3" cy="14" r="2.6" fill="#FBF5DF"/>
+                <circle cx="3" cy="14" r="2.6" fill="#FBF5DF"/>
+                <circle cx="0" cy="19" r="2.6" fill="#F3E5AB"/>
+            </g>
+
+            <!-- Twinkling Warm Fairy Bulbs -->
+            <circle class="fairy-bulb" cx="180" cy="36" r="3" fill="#FBF5DF" style="animation-delay: 0s;"/>
+            <circle class="fairy-bulb" cx="320" cy="46" r="3.4" fill="#E5C17B" style="animation-delay: 0.7s;"/>
+            <circle class="fairy-bulb" cx="460" cy="34" r="2.8" fill="#FBF5DF" style="animation-delay: 1.4s;"/>
+            <circle class="fairy-bulb" cx="740" cy="34" r="2.8" fill="#FBF5DF" style="animation-delay: 0.4s;"/>
+            <circle class="fairy-bulb" cx="880" cy="46" r="3.4" fill="#E5C17B" style="animation-delay: 1.1s;"/>
+            <circle class="fairy-bulb" cx="1020" cy="36" r="3" fill="#FBF5DF" style="animation-delay: 1.8s;"/>
+
+            <defs>
+                <linearGradient id="goldGarland" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E5C17B" stop-opacity="0.1"/>
+                    <stop offset="25%" stop-color="#F3E5AB" stop-opacity="0.85"/>
+                    <stop offset="50%" stop-color="#E5C17B" stop-opacity="0.95"/>
+                    <stop offset="75%" stop-color="#F3E5AB" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#E5C17B" stop-opacity="0.1"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Top-Right Minimal Floating Glass Music Pill -->
+    <div class="fixed top-5 right-4 sm:right-6 z-40">
+        <button id="audioToggleBtn" type="button" onclick="toggleHomeAloneMusic(event)" aria-label="Toggle Home Alone Chorus & Orchestra Theme"
+            class="velvet-card group flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border border-gold-400/50 hover:border-gold-200 text-gold-100 text-xs sm:text-sm font-medium tracking-wide shadow-xl transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer max-w-[210px] sm:max-w-[270px]">
+            <div id="eqContainer" class="hidden items-end gap-0.5 h-3.5 w-3.5 shrink-0">
+                <span class="eq-bar w-0.5 h-full bg-gold-400 rounded-full" style="animation-delay: 0s;"></span>
+                <span class="eq-bar w-0.5 h-full bg-gold-100 rounded-full" style="animation-delay: 0.25s;"></span>
+                <span class="eq-bar w-0.5 h-full bg-gold-400 rounded-full" style="animation-delay: 0.5s;"></span>
+            </div>
+            <i id="audioIcon" data-lucide="music" class="w-4 h-4 text-gold-400 shrink-0"></i>
+            <span id="audioLabel" class="truncate">Chorus &amp; Orchestra 🎄</span>
+        </button>
+    </div>
+
+    <!-- Subtle Bottom-Center Hint Pill (Fades away once activated) -->
+    <div id="musicHintPill" onclick="unlockAudioOnFirstGesture(event)"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full velvet-card border border-gold-400/45 text-gold-100/95 text-xs tracking-wide shadow-xl cursor-pointer transition-opacity duration-500 whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-ping"></span>
+        <span>Tap anywhere for Home Alone Chorus &amp; Orchestra 🎄</span>
+    </div>
+
+    <!-- Main Editorial Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20 space-y-24 sm:space-y-32">
+
+        <!-- 1. FESTIVE HEADER & HERO SECTION -->
+        <header class="min-h-[85vh] flex flex-col items-center justify-center text-center relative pt-8">
+            <!-- Soft Candlelight Halo Behind Hero -->
+            <div class="candle-halo absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[22rem] sm:w-[34rem] h-[22rem] sm:h-[34rem] rounded-full bg-gradient-radial from-gold-400/15 via-burgundy-600/20 to-transparent blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Twinkling Star of December -->
+            <div class="mb-3 text-gold-400 fairy-bulb relative z-10" aria-hidden="true">
+                <svg class="w-7 h-7 mx-auto" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 1 L18.6 12.2 L29 16 L18.6 19.8 L16 31 L13.4 19.8 L3 16 L13.4 12.2 Z" fill="url(#starGrad)"/>
+                    <defs>
+                        <linearGradient id="starGrad" x1="3" y1="1" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FBF5DF"/>
+                            <stop offset="50%" stop-color="#E5C17B"/>
+                            <stop offset="100%" stop-color="#B08D26"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- 12 • 12 • CHRISTMAS EDITION FOR MAYA Badge -->
+            <div class="relative z-10 inline-flex items-center gap-2.5 px-5 py-2 rounded-full velvet-card border border-gold-400/45 text-gold-200 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase mb-7">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>12 • 12 • CHRISTMAS EDITION FOR MAYA</span>
+                <i data-lucide="snowflake" class="w-3.5 h-3.5 text-gold-400"></i>
+            </div>
+
+            <!-- Hero Headline -->
+            <h1 class="relative z-10 font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-semibold leading-[1.12] max-w-4xl mx-auto text-blush-50">
+                <span class="italic gold-foil">Maya</span>, You Are My Favorite Miracle This December
+            </h1>
+
+            <!-- Delicate Rotating Romantic Whisper Sub-Caption -->
+            <p id="heroWhisper" class="relative z-10 font-serif italic text-lg sm:text-2xl text-gold-200/90 mt-5 min-h-[2rem] transition-opacity duration-500 max-w-2xl mx-auto">
+                “Twelve months, twelve stars, one heart that never stopped choosing you, Maya.”
+            </p>
+
+            <div class="relative z-10 w-36 ornament-line my-6"></div>
+
+            <!-- Poetic Subheadline -->
+            <p class="relative z-10 font-sans font-light text-base sm:text-xl text-blush-100/85 max-w-2xl mx-auto leading-relaxed">
+                On this rare alignment of <span class="text-gold-200 font-normal">12/12</span>, wrapped in winter candlelight and quiet holiday magic, every snowflake and every wish leads my heart right back to you.
+            </p>
+
+            <!-- Smooth Scroll CTA -->
+            <div class="relative z-10 mt-10 flex flex-col sm:flex-row items-center gap-4">
+                <a href="#twelve-reasons"
+                    class="px-8 py-4 rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500 text-burgundy-950 font-bold text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xl hover:brightness-110 transition-transform duration-200 hover:scale-105 active:scale-95">
+                    Unveil Your 12/12 Gift ✨
+                </a>
+                <a href="#love-letter"
+                    class="px-7 py-3.5 rounded-full velvet-card border border-gold-400/40 text-gold-100 text-xs sm:text-sm tracking-[0.18em] uppercase hover:border-gold-200 transition-transform duration-200 hover:scale-105">
+                    Read Winter Letter
+                </a>
+            </div>
+
+            <!-- Delicate Scroll Cue -->
+            <a href="#twelve-reasons" aria-label="Scroll down" class="relative z-10 mt-12 inline-flex flex-col items-center gap-1.5 text-gold-400/75 hover:text-gold-200 transition-colors">
+                <span class="text-[10px] tracking-[0.3em] uppercase">Scroll Slowly</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+            </a>
+        </header>
+
+        <!-- 2. TWELVE ROMAN NUMERAL FLIP CARDS (I TO XII) -->
+        <section id="twelve-reasons" class="scroll-mt-12 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs tracking-[0.3em] uppercase text-gold-400 font-semibold">
+                    Twelve Reasons • 12 / 12
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-blush-50">
+                    Why My Heart Still Chooses <span class="italic gold-foil">Maya</span>
+                </h2>
+                <p class="text-sm sm:text-base text-blush-100/75 font-light">
+                    Tap each golden card to unveil twelve winter &amp; Christmas truths about us
+                    (<span id="revealedCount" class="text-gold-400 font-medium">0</span>/12 unveiled).
+                </p>
+            </div>
+
+            <div id="reasonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 3. THREE SEALED CHRISTMAS & 12/12 ENVELOPES -->
+        <section id="sealed-envelopes" class="scroll-mt-12 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs tracking-[0.3em] uppercase text-gold-400 font-semibold">
+                    Wax-Sealed Whispers • For Your Eyes Only
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-blush-50">
+                    Three Sealed <span class="italic gold-foil">12/12 &amp; Christmas</span> Envelopes
+                </h2>
+                <p class="text-sm sm:text-base text-blush-100/75 font-light">
+                    Break the crimson wax seal whenever your heart needs a quiet reminder of how deeply you are loved.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-start">
+                <!-- Envelope 1 -->
+                <div onclick="toggleEnvelope(this)" class="envelope-card velvet-card rounded-3xl p-7 cursor-pointer border border-gold-400/35 hover:border-gold-400/75 transition-all duration-300 relative overflow-hidden group">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] tracking-[0.28em] uppercase text-gold-400 block mb-1">Envelope I</span>
+                            <h3 class="font-serif text-2xl text-gold-100 group-hover:text-gold-200 transition-colors">
+                                Open When You Miss Us
+                            </h3>
+                        </div>
+                        <div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <span class="font-serif italic text-gold-200 font-bold text-base">M</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-gold-400/80">
+                        <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+                        <span class="envelope-prompt">Tap to break wax seal</span>
+                    </div>
+                    <div class="envelope-note border-t border-dashed border-gold-400/35 pt-4">
+                        <p class="font-serif text-lg sm:text-xl text-blush-50/95 leading-relaxed">
+                            “Close your eyes for three seconds, Maya. Every late-night laugh, every quiet glance, and every song we ever shared is still alive right here in my chest. You never have to miss us alone—I am already wishing I were holding your hand.”
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Envelope 2 -->
+                <div onclick="toggleEnvelope(this)" class="envelope-card velvet-card rounded-3xl p-7 cursor-pointer border border-gold-400/35 hover:border-gold-400/75 transition-all duration-300 relative overflow-hidden group">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] tracking-[0.28em] uppercase text-gold-400 block mb-1">Envelope II</span>
+                            <h3 class="font-serif text-2xl text-gold-100 group-hover:text-gold-200 transition-colors">
+                                Open When You Doubt How Much You Mean to Me
+                            </h3>
+                        </div>
+                        <div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <span class="font-serif italic text-gold-200 font-bold text-base">12</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-gold-400/80">
+                        <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+                        <span class="envelope-prompt">Tap to break wax seal</span>
+                    </div>
+                    <div class="envelope-note border-t border-dashed border-gold-400/35 pt-4">
+                        <p class="font-serif text-lg sm:text-xl text-blush-50/95 leading-relaxed">
+                            “In a world of fleeting moments, you are the one soul I would still search for in every crowded room and every lifetime. You aren’t just someone I care about, Maya—you are the calm in my storm and the brightest part of my story.”
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Envelope 3 -->
+                <div onclick="toggleEnvelope(this)" class="envelope-card velvet-card rounded-3xl p-7 cursor-pointer border border-gold-400/35 hover:border-gold-400/75 transition-all duration-300 relative overflow-hidden group">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] tracking-[0.28em] uppercase text-gold-400 block mb-1">Envelope III</span>
+                            <h3 class="font-serif text-2xl text-gold-100 group-hover:text-gold-200 transition-colors">
+                                Open On Christmas Eve
+                            </h3>
+                        </div>
+                        <div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-gold-200"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-gold-400/80">
+                        <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+                        <span class="envelope-prompt">Tap to break wax seal</span>
+                    </div>
+                    <div class="envelope-note border-t border-dashed border-gold-400/35 pt-4">
+                        <p class="font-serif text-lg sm:text-xl text-blush-50/95 leading-relaxed">
+                            “As midnight settles over Christmas Eve and winter lights glow softly against the glass, know that my prayer is simple: may your heart always feel warm, safe, and endlessly adored—tonight, tomorrow, and every December ahead.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CUSTOMIZABLE "UNDER THE MISTLETOE & 12/12" LOVE LETTER -->
+        <section id="love-letter" class="scroll-mt-12">
+            <div class="velvet-card rounded-3xl p-7 sm:p-12 md:p-16 relative overflow-hidden max-w-4xl mx-auto">
+                <div class="absolute top-0 left-0 w-24 h-24 border-t border-l border-gold-400/35 rounded-tl-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-24 h-24 border-b border-r border-gold-400/35 rounded-br-3xl pointer-events-none"></div>
+
+                <!-- Header & Customize Button -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold-400/25 pb-6 mb-8">
+                    <div>
+                        <span class="text-xs tracking-[0.25em] uppercase text-gold-400">Under the Mistletoe &amp; 12/12</span>
+                        <h2 class="font-serif italic text-3xl sm:text-4xl text-gold-100 mt-1">
+                            Dearest Maya,
+                        </h2>
+                    </div>
+
+                    <button id="customizeLetterBtn" type="button" onclick="toggleLetterCustomization()"
+                        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-burgundy-900 hover:bg-burgundy-700 border border-gold-400/45 text-gold-200 text-xs tracking-wider uppercase transition-transform active:scale-95 cursor-pointer">
+                        <i data-lucide="pen-line" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span id="customizeBtnLabel">Customize Letter</span>
+                    </button>
+                </div>
+
+                <!-- Display Mode Letter -->
+                <div id="letterDisplayBody" class="font-serif text-xl sm:text-2xl text-blush-50/95 leading-[1.88] space-y-6 whitespace-pre-line font-normal">
+December has a quiet, unmistakable way of stripping away all the noise and reminding us what truly matters. As winter lights shimmer across the evening and the calendar aligns on 12/12, every single thought in my heart still begins and ends with you.
+
+I am deeply, sincerely sorry for the moments I fell short, for the gentle words left unspoken, and for any heaviness I ever brought to your tender spirit. Being apart from you taught me that no holiday sparkle, no crowded room, and no December celebration means anything without your smile beside me.
+
+You deserve unhurried patience, steady warmth, and a love that feels like stepping inside from the winter chill into a candlelit home. Today, on 12/12, I’m not asking to pretend the past never happened—I’m asking for the honor of holding your hand beneath the Christmas lights and writing a softer, truer, more devoted chapter together.
+
+Forever yours,
+Always waiting for Maya ❤️
+                </div>
+
+                <!-- Custom P.S. Display -->
+                <div id="letterPsDisplay" class="mt-6 pt-5 border-t border-gold-400/20 font-serif italic text-lg sm:text-xl text-gold-200/95">
+                    P.S. Look up at the December sky tonight—every star still reminds me of the first time you smiled at me.
+                </div>
+
+                <!-- Inline Editor Mode -->
+                <div id="letterEditContainer" class="hidden space-y-5">
+                    <div>
+                        <label for="letterTextarea" class="block text-xs uppercase tracking-widest text-gold-400 mb-2">
+                            Edit your personal winter message for Maya:
+                        </label>
+                        <textarea id="letterTextarea" rows="8"
+                            class="w-full rounded-2xl bg-burgundy-950/90 border border-gold-400/50 p-5 font-serif text-xl text-blush-50 leading-relaxed focus:outline-none focus:ring-2 focus:ring-gold-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="letterPsInput" class="block text-xs uppercase tracking-widest text-gold-400 mb-2">
+                            Personal P.S. Note:
+                        </label>
+                        <input id="letterPsInput" type="text"
+                            class="w-full rounded-xl bg-burgundy-950/90 border border-gold-400/50 px-4 py-3 font-serif italic text-lg text-gold-100 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="mt-10 pt-6 border-t border-gold-400/25 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 text-gold-400/85 text-xs tracking-widest uppercase">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Under the Mistletoe &amp; 12/12 • For Maya</span>
+                    </div>
+                    <button type="button" onclick="copyLetterToClipboard()"
+                        class="inline-flex items-center gap-2 text-xs tracking-wider uppercase text-gold-200 hover:text-gold-400 transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy Letter</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THREE-STEP "OUR DECEMBER RESET" TIMELINE -->
+        <section id="next-chapter" class="scroll-mt-12">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs tracking-[0.3em] uppercase text-gold-400 font-semibold">Cozy Winter Promises</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-blush-50 mt-3">
+                    Our December Reset
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative">
+                <!-- Step 01 -->
+                <div class="velvet-card rounded-3xl p-8 text-center relative transition-transform duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-burgundy-900 border border-gold-400/60 shadow-[0_0_22px_rgba(229,193,123,0.3)] flex items-center justify-center font-serif text-xl text-gold-400 mb-5">
+                        01
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-gold-100 mb-3">12/12 — A Fresh Beginning</h3>
+                    <p class="text-sm sm:text-base text-blush-100/80 font-light leading-relaxed">
+                        Leaving old misunderstandings behind with gentleness, patience, and open hearts on December 12th—turning a rare date into our new start.
+                    </p>
+                </div>
+
+                <!-- Step 02 (Highlighted Center) -->
+                <div class="velvet-card rounded-3xl p-8 text-center relative border-gold-400/65 transition-transform duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 shadow-[0_0_28px_rgba(229,193,123,0.48)] flex items-center justify-center font-serif font-bold text-lg mb-5">
+                        02
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-gold-200 mb-3">Hot Cocoa &amp; City Lights</h3>
+                    <p class="text-sm sm:text-base text-blush-50/90 font-light leading-relaxed">
+                        A cozy winter evening walk beneath the Christmas lights, warm cups in hand, unhurried laughter, and genuine conversation.
+                    </p>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="velvet-card rounded-3xl p-8 text-center relative transition-transform duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-burgundy-900 border border-gold-400/60 shadow-[0_0_22px_rgba(229,193,123,0.3)] flex items-center justify-center font-serif text-xl text-gold-400 mb-5">
+                        03
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-gold-100 mb-3">Christmas Eve &amp; Beyond</h3>
+                    <p class="text-sm sm:text-base text-blush-100/80 font-light leading-relaxed">
+                        Building softer, happier memories together through the holidays and into the new year, cherishing you every single day, Maya.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERACTIVE FINALE & VIP 12/12 & CHRISTMAS DATE PASS -->
+        <section id="finale-section" class="scroll-mt-12 pb-16">
+            <div class="velvet-card rounded-[2rem] border-2 border-gold-400/45 p-8 sm:p-14 md:p-16 text-center max-w-4xl mx-auto relative overflow-hidden">
+
+                <!-- BEFORE SAYING YES -->
+                <div id="proposalView" class="space-y-7 relative z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-900 border border-gold-400/35 text-gold-200 text-xs tracking-[0.25em] uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>My Only Christmas Wish</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-5xl md:text-6xl text-blush-50 leading-tight">
+                        Will You Give Us Another Chance, <span class="italic gold-foil">Maya</span>?
+                    </h2>
+
+                    <p id="pleaMessage" class="font-sans font-light text-base sm:text-lg text-blush-100/85 max-w-xl mx-auto min-h-[28px] transition-opacity duration-200">
+                        One word from you turns this 12/12 and Christmas season into the miracle I’ve been wishing for.
+                    </p>
+
+                    <!-- Interactive Buttons Area -->
+                    <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-5 min-h-[120px] relative">
+                        <button id="yesChanceBtn" type="button" onclick="handleMayaYes()"
+                            class="z-20 px-9 py-4 rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500 text-burgundy-950 font-bold text-base sm:text-lg tracking-wide shadow-xl hover:brightness-110 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer">
+                            Yes, Let's Begin Again ❤️
+                        </button>
+
+                        <button id="noChanceBtn" type="button" onmouseover="evadeNoButton()" onclick="evadeNoButton()"
+                            class="z-10 px-7 py-3.5 rounded-full bg-burgundy-950 border border-blush-200/30 text-blush-200/80 text-sm sm:text-base font-medium hover:border-gold-400/50 transition-transform duration-200 cursor-pointer">
+                            No
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AFTER SAYING YES -->
+                <div id="celebrationView" class="hidden space-y-8 relative z-10 py-2">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-200 text-xs tracking-[0.25em] uppercase">
+                        <span>Christmas Miracle Unlocked • 12/12</span>
+                    </div>
+
+                    <h2 class="font-serif text-4xl sm:text-6xl gold-foil font-semibold leading-tight">
+                        You just made this December unforgettable, Maya ✨
+                    </h2>
+
+                    <p class="font-sans font-light text-base sm:text-xl text-blush-50/90 max-w-xl mx-auto leading-relaxed">
+                        I promise to spend this Christmas and every season ahead proving that choosing us was the best decision your heart ever made.
+                    </p>
+
+                    <!-- Luxury VIP 12/12 & Christmas Date Pass -->
+                    <div id="dateNightPass" class="max-w-lg mx-auto rounded-2xl bg-gradient-to-br from-burgundy-900 via-burgundy-950 to-burgundy-900 border border-gold-400/75 p-6 sm:p-7 text-left shadow-2xl relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-dashed border-gold-400/40 pb-4 mb-4">
+                            <div>
+                                <span class="text-[10px] tracking-[0.3em] uppercase text-gold-400 block">Official Holiday Invitation • No. 1212</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-gold-100 font-semibold">VIP 12/12 &amp; Christmas Date Pass</h3>
+                            </div>
+                            <i data-lucide="snowflake" class="w-6 h-6 text-gold-400 shrink-0"></i>
+                        </div>
+                        <div class="space-y-2.5 text-sm text-blush-100/90 font-light">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gold-400/85">Guest of Honor:</span>
+                                <span class="font-medium text-blush-50 text-right">Maya ✨</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gold-400/85">Occasion:</span>
+                                <span class="font-medium text-blush-50 text-right">12/12 &amp; Winter Candlelight</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gold-400/85">Dress Code:</span>
+                                <span class="font-medium text-blush-50 text-right">Cozy &amp; Radiant</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gold-400/85">Itinerary:</span>
+                                <span class="font-medium text-blush-50 text-right">Hot Cocoa, Christmas Lights &amp; Us</span>
+                            </div>
+                        </div>
+                        <div class="no-print mt-6 pt-4 border-t border-gold-400/25 grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="copyDatePass()"
+                                class="py-2.5 px-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/45 text-gold-200 text-xs font-semibold tracking-wider uppercase transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copy</span>
+                            </button>
+                            <button type="button" onclick="downloadDatePass()"
+                                class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-burgundy-950 text-xs font-bold tracking-wider uppercase transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-md">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Save</span>
+                            </button>
+                            <button type="button" onclick="window.print()"
+                                class="py-2.5 px-3 rounded-xl bg-burgundy-800 hover:bg-burgundy-700 border border-gold-400/45 text-gold-100 text-xs font-semibold tracking-wider uppercase transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                <span>Print</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Minimal Luxury Footer -->
+        <footer class="text-center pb-8">
+            <div class="w-32 ornament-line mx-auto mb-5"></div>
+            <p class="font-serif italic text-lg text-gold-200/75">
+                Crafted with endless love for Maya • 12 / 12 &amp; Christmas
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="luxuryToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-burgundy-900 border border-gold-400 text-gold-100 text-xs sm:text-sm tracking-wide shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+        <span id="toastText">Copied to clipboard</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        /* ==========================================================================
+           1. LIGHTWEIGHT ZERO-LAG WEB AUDIO CHORUS & ORCHESTRA ("Somewhere in My Memory")
+           Opens directly with: "All of the music, all of the magic, all of the family... living in my memory"
+           ========================================================================== */
+        let audioCtx = null;
+        let masterGain = null;
+        let isMusicPlaying = false;
+        let hasUnlockedOnce = false;
+        let stepTimeout = null;
+        let noteCursor = 0;
+
+        // Primary exact-song HTML5 audio element (.m4a / .mp3 / direct URL)
+        const exactSongPlayer = document.getElementById('exactSongPlayer');
+        let exactSongUrl = null;
+        let exactSongTitle = '';
+
+        function hasExactSongLoaded() {
+            return Boolean(exactSongPlayer && exactSongPlayer.src && exactSongTitle);
+        }
+
+        function setAudioLabelText(text) {
+            const labelEl = document.getElementById('audioLabel');
+            if (labelEl) {
+                labelEl.textContent = text;
+            }
+        }
+
+        function showLuxuryToast(message) {
+            const toast = document.getElementById('luxuryToast');
+            const toastText = document.getElementById('toastText');
+            if (!toast || !toastText) return;
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(showLuxuryToast._timer);
+            showLuxuryToast._timer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function triggerExactSongPicker(e) {
+            if (e) e.stopPropagation();
+            const fileInput = document.getElementById('exactSongInput');
+            if (fileInput) {
+                fileInput.value = '';
+                fileInput.click();
+            }
+        }
+
+        async function loadExactAudioSource(srcUrl, displayTitle, isObjectUrl = false) {
+            if (!exactSongPlayer || !srcUrl) return false;
+            try {
+                // Always pause and clear any WebAudio synthesized playback when loading a real audio file
+                stopHomeAloneMusic();
+                if (exactSongUrl && exactSongUrl.startsWith('blob:')) {
+                    URL.revokeObjectURL(exactSongUrl);
+                }
+                exactSongUrl = isObjectUrl ? srcUrl : null;
+                exactSongTitle = displayTitle || 'Exact Song Track';
+                exactSongPlayer.loop = true;
+                exactSongPlayer.src = srcUrl;
+                exactSongPlayer.load();
+                setAudioLabelText(`🎵 ${exactSongTitle}`);
+
+                await exactSongPlayer.play();
+                isMusicPlaying = true;
+                hasUnlockedOnce = true;
+                updateAudioPillUI(true);
+                dismissHintPill();
+                showLuxuryToast(`Playing exact song: ${exactSongTitle}`);
+                return true;
+            } catch (err) {
+                isMusicPlaying = false;
+                updateAudioPillUI(false);
+                setAudioLabelText(`▶ ${exactSongTitle}`);
+                showLuxuryToast(`Loaded "${exactSongTitle}" — tap pill to play`);
+                return false;
+            }
+        }
+
+        async function handleExactSongUpload(event) {
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const blobUrl = URL.createObjectURL(file);
+            const cleanName = file.name.replace(/\.[^/.]+$/, '');
+            await loadExactAudioSource(blobUrl, cleanName, true);
+        }
+
+        // Optional helper: call loadExactAudioSource(directAudioUrl, 'Song Name') from console or URL ?song=...
+        window.setExactSongUrl = function (url, title = 'Custom Track') {
+            return loadExactAudioSource(url, title, false);
+        };
+
+        // Refrain-first score in C Major / 3/4 waltz feel:
+        // Phrase 1: "All of the mu-sic..." (G5 - E5 - C6 - B5)
+        // Phrase 2: "All of the ma-gic..." (A5 - G5 - F5 - A5)
+        // Phrase 3: "All of the fa-mi-ly..." (G5 - F5 - E5 - D5 - C5)
+        // Phrase 4: "...li-ving in my me-mo-ry" (D5 - E5 - G5 - C6 / C5)
+        const homeAloneSequence = [
+            // "All of the mu - sic"
+            {
+                f: 783.99, d: 0.92,
+                choir: [392.00, 523.25, 659.25, 783.99],
+                strings: [130.81, 261.63, 392.00, 493.88],
+                horn: [130.81, 196.00],
+                harp: [261.63, 329.63, 392.00, 523.25],
+                vowel: 'ah'
+            },
+            { f: 659.25, d: 0.48, vowel: 'ah' }, // E5 ("of the")
+            {
+                f: 1046.50, d: 0.96,
+                choir: [329.63, 523.25, 659.25, 1046.50],
+                strings: [220.00, 329.63, 523.25],
+                horn: [220.00],
+                harp: [220.00, 329.63, 440.00, 523.25],
+                vowel: 'ooh'
+            },
+            { f: 987.77, d: 0.50, vowel: 'ooh' }, // B5 ("-sic")
+
+            // "All of the ma - gic"
+            {
+                f: 880.00, d: 0.72,
+                choir: [349.23, 440.00, 698.46, 880.00],
+                strings: [174.61, 261.63, 349.23, 440.00],
+                horn: [174.61, 261.63],
+                harp: [174.61, 261.63, 349.23, 440.00],
+                vowel: 'ah'
+            },
+            { f: 783.99, d: 0.28, vowel: 'ah' }, // G5 ("of")
+            { f: 698.46, d: 0.52, vowel: 'ah' }, // F5 ("the")
+            {
+                f: 880.00, d: 1.24,
+                choir: [349.23, 440.00, 659.25, 880.00],
+                strings: [174.61, 261.63, 440.00],
+                horn: [174.61],
+                harp: [174.61, 261.63, 349.23, 523.25],
+                vowel: 'ah'
+            },
+
+            // "All of the fa - mi - ly"
+            {
+                f: 783.99, d: 0.88,
+                choir: [349.23, 440.00, 587.33, 783.99],
+                strings: [146.83, 220.00, 349.23, 440.00],
+                horn: [146.83, 220.00],
+                harp: [146.83, 220.00, 349.23, 440.00],
+                vowel: 'ah'
+            },
+            { f: 698.46, d: 0.46, vowel: 'ah' }, // F5 ("of the")
+            {
+                f: 659.25, d: 0.68,
+                choir: [293.66, 392.00, 523.25, 659.25],
+                strings: [196.00, 293.66, 392.00, 493.88],
+                horn: [196.00],
+                harp: [196.00, 293.66, 392.00, 523.25],
+                vowel: 'ooh'
+            },
+            { f: 587.33, d: 0.28, vowel: 'ooh' }, // D5 ("-mi-")
+            { f: 523.25, d: 0.96, vowel: 'ah' }, // C5 ("-ly")
+
+            // "...li - ving in my me - mo - ry"
+            {
+                f: 587.33, d: 0.66,
+                choir: [293.66, 392.00, 493.88, 587.33],
+                strings: [196.00, 246.94, 349.23, 392.00],
+                horn: [196.00, 293.66],
+                harp: [196.00, 246.94, 349.23, 440.00],
+                vowel: 'ooh'
+            },
+            { f: 659.25, d: 0.46, vowel: 'ooh' }, // E5 ("-ving")
+            {
+                f: 783.99, d: 0.72,
+                choir: [329.63, 392.00, 523.25, 783.99],
+                strings: [130.81, 261.63, 392.00, 523.25],
+                horn: [130.81, 196.00],
+                harp: [261.63, 329.63, 392.00, 523.25],
+                vowel: 'ah'
+            },
+            { f: 1046.50, d: 0.72, vowel: 'ah' }, // C6 ("in my")
+            {
+                f: 880.00, d: 0.68,
+                choir: [349.23, 440.00, 698.46, 880.00],
+                strings: [174.61, 261.63, 349.23, 440.00],
+                horn: [174.61],
+                harp: [174.61, 261.63, 349.23, 440.00],
+                vowel: 'ah'
+            },
+            { f: 783.99, d: 0.56, vowel: 'ooh' }, // G5 ("me-")
+            { f: 659.25, d: 0.56, vowel: 'ooh' }, // E5 ("-mo-")
+            {
+                f: 523.25, d: 1.75,
+                choir: [261.63, 329.63, 392.00, 523.25],
+                strings: [130.81, 196.00, 261.63, 329.63, 392.00],
+                horn: [130.81, 196.00, 261.63],
+                harp: [130.81, 261.63, 329.63, 392.00, 523.25],
+                vowel: 'ah'
+            }
+        ];
+
+        function initSimpleAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return false;
+                audioCtx = new AudioCtx();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.55, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+            }
+            return true;
+        }
+
+        function triggerChorusOrchestraStep(step) {
+            if (!audioCtx || !masterGain || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime;
+            const freq = step.f;
+            const dur = step.d;
+            const ring = Math.max(dur * 1.55, 1.05);
+
+            // 1. Sparkling Celesta Lead + Octave Shimmer
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const overGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + ring);
+
+            overGain.gain.setValueAtTime(0.0001, now);
+            overGain.gain.linearRampToValueAtTime(0.07, now + 0.01);
+            overGain.gain.exponentialRampToValueAtTime(0.0001, now + ring * 0.65);
+
+            osc.connect(gain);
+            overtone.connect(overGain);
+            gain.connect(masterGain);
+            overGain.connect(masterGain);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + ring + 0.05);
+            overtone.stop(now + ring * 0.7);
+
+            // 2. Lush Choir Formant Harmonies ("All of the music, all of the magic...")
+            if (step.choir && step.choir.length) {
+                const choirDur = Math.max(dur * 1.45, 1.15);
+                const f1Freq = step.vowel === 'ooh' ? 340 : 680;
+                const f2Freq = step.vowel === 'ooh' ? 760 : 1180;
+
+                step.choir.forEach((cFreq, idx) => {
+                    const v1 = audioCtx.createOscillator();
+                    const v2 = audioCtx.createOscillator();
+                    const formant1 = audioCtx.createBiquadFilter();
+                    const formant2 = audioCtx.createBiquadFilter();
+                    const cGain = audioCtx.createGain();
+
+                    v1.type = 'sawtooth';
+                    v2.type = 'triangle';
+                    v1.frequency.setValueAtTime(cFreq * 0.997, now);
+                    v2.frequency.setValueAtTime(cFreq * 1.003, now);
+
+                    formant1.type = 'bandpass';
+                    formant1.frequency.setValueAtTime(f1Freq, now);
+                    formant1.Q.setValueAtTime(3.2, now);
+
+                    formant2.type = 'bandpass';
+                    formant2.frequency.setValueAtTime(f2Freq, now);
+                    formant2.Q.setValueAtTime(4.0, now);
+
+                    const peak = idx === step.choir.length - 1 ? 0.065 : 0.048;
+                    cGain.gain.setValueAtTime(0.0001, now);
+                    cGain.gain.linearRampToValueAtTime(peak, now + 0.16);
+                    cGain.gain.setValueAtTime(peak * 0.9, now + choirDur * 0.65);
+                    cGain.gain.exponentialRampToValueAtTime(0.0001, now + choirDur);
+
+                    v1.connect(formant1);
+                    v2.connect(formant1);
+                    v1.connect(formant2);
+                    formant1.connect(cGain);
+                    formant2.connect(cGain);
+                    cGain.connect(masterGain);
+
+                    v1.start(now);
+                    v2.start(now);
+                    v1.stop(now + choirDur + 0.05);
+                    v2.stop(now + choirDur + 0.05);
+                });
+            }
+
+            // 3. Soaring Orchestral Strings Swell
+            if (step.strings && step.strings.length) {
+                const strDur = Math.max(dur * 1.5, 1.25);
+                step.strings.forEach((sFreq) => {
+                    const sOsc = audioCtx.createOscillator();
+                    const lp = audioCtx.createBiquadFilter();
+                    const sGain = audioCtx.createGain();
+
+                    sOsc.type = 'sawtooth';
+                    sOsc.frequency.setValueAtTime(sFreq, now);
+
+                    lp.type = 'lowpass';
+                    lp.frequency.setValueAtTime(1450, now);
+
+                    sGain.gain.setValueAtTime(0.0001, now);
+                    sGain.gain.linearRampToValueAtTime(0.036, now + 0.18);
+                    sGain.gain.exponentialRampToValueAtTime(0.0001, now + strDur);
+
+                    sOsc.connect(lp);
+                    lp.connect(sGain);
+                    sGain.connect(masterGain);
+
+                    sOsc.start(now);
+                    sOsc.stop(now + strDur + 0.05);
+                });
+            }
+
+            // 4. Warm French Horn Undertone
+            if (step.horn && step.horn.length) {
+                const hornDur = Math.max(dur * 1.4, 1.1);
+                step.horn.forEach((hFreq) => {
+                    const hOsc = audioCtx.createOscillator();
+                    const hFilter = audioCtx.createBiquadFilter();
+                    const hGain = audioCtx.createGain();
+
+                    hOsc.type = 'triangle';
+                    hOsc.frequency.setValueAtTime(hFreq, now);
+
+                    hFilter.type = 'lowpass';
+                    hFilter.frequency.setValueAtTime(620, now);
+
+                    hGain.gain.setValueAtTime(0.0001, now);
+                    hGain.gain.linearRampToValueAtTime(0.055, now + 0.12);
+                    hGain.gain.exponentialRampToValueAtTime(0.0001, now + hornDur);
+
+                    hOsc.connect(hFilter);
+                    hFilter.connect(hGain);
+                    hGain.connect(masterGain);
+
+                    hOsc.start(now);
+                    hOsc.stop(now + hornDur + 0.05);
+                });
+            }
+
+            // 5. Shimmering Harp Arpeggio Roll
+            if (step.harp && step.harp.length) {
+                step.harp.forEach((harpFreq, idx) => {
+                    const startAt = now + idx * 0.085;
+                    const hOsc = audioCtx.createOscillator();
+                    const hGain = audioCtx.createGain();
+
+                    hOsc.type = 'sine';
+                    hOsc.frequency.setValueAtTime(harpFreq, startAt);
+
+                    hGain.gain.setValueAtTime(0.0001, startAt);
+                    hGain.gain.linearRampToValueAtTime(0.048, startAt + 0.015);
+                    hGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.95);
+
+                    hOsc.connect(hGain);
+                    hGain.connect(masterGain);
+
+                    hOsc.start(startAt);
+                    hOsc.stop(startAt + 1.0);
+                });
+            }
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+            if (document.hidden) {
+                stepTimeout = setTimeout(scheduleNextNote, 300);
+                return;
+            }
+            const step = homeAloneSequence[noteCursor % homeAloneSequence.length];
+            triggerChorusOrchestraStep(step);
+            noteCursor++;
+            stepTimeout = setTimeout(scheduleNextNote, step.d * 1000);
+        }
+
+        function updateAudioPillUI(playing) {
+            const eq = document.getElementById('eqContainer');
+            const icon = document.getElementById('audioIcon');
+            if (playing) {
+                eq.classList.remove('hidden');
+                eq.classList.add('flex');
+                icon.classList.add('hidden');
+            } else {
+                eq.classList.add('hidden');
+                eq.classList.remove('flex');
+                icon.classList.remove('hidden');
+            }
+        }
+
+        function dismissHintPill() {
+            const hint = document.getElementById('musicHintPill');
+            if (hint && !hint.classList.contains('opacity-0')) {
+                hint.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => { hint.style.display = 'none'; }, 550);
+            }
+        }
+
+        async function startHomeAloneMusic() {
+            if (!initSimpleAudio()) return;
+            if (audioCtx.state === 'suspended') {
+                try { await audioCtx.resume(); } catch (_) {}
+            }
+            if (audioCtx.state === 'running' && !isMusicPlaying) {
+                isMusicPlaying = true;
+                hasUnlockedOnce = true;
+                updateAudioPillUI(true);
+                dismissHintPill();
+                clearTimeout(stepTimeout);
+                scheduleNextNote();
+            }
+        }
+
+        function stopHomeAloneMusic() {
+            isMusicPlaying = false;
+            clearTimeout(stepTimeout);
+            if (exactSongPlayer && !exactSongPlayer.paused) {
+                exactSongPlayer.pause();
+            }
+            updateAudioPillUI(false);
+        }
+
+        async function toggleHomeAloneMusic(e) {
+            if (e) e.stopPropagation();
+            if (hasExactSongLoaded()) {
+                if (!exactSongPlayer.paused) {
+                    exactSongPlayer.pause();
+                    isMusicPlaying = false;
+                    updateAudioPillUI(false);
+                } else {
+                    // Ensure WebAudio synth stays paused when exact file plays
+                    stopHomeAloneMusic();
+                    try {
+                        await exactSongPlayer.play();
+                        isMusicPlaying = true;
+                        hasUnlockedOnce = true;
+                        updateAudioPillUI(true);
+                        dismissHintPill();
+                    } catch (_) {
+                        showLuxuryToast('Tap again to allow audio playback');
+                    }
+                }
+                return;
+            }
+
+            if (!isMusicPlaying) {
+                await startHomeAloneMusic();
+            } else {
+                stopHomeAloneMusic();
+            }
+        }
+
+        async function unlockAudioOnFirstGesture() {
+            if (hasUnlockedOnce) return;
+            if (hasExactSongLoaded()) {
+                try {
+                    await exactSongPlayer.play();
+                    isMusicPlaying = true;
+                    hasUnlockedOnce = true;
+                    updateAudioPillUI(true);
+                    dismissHintPill();
+                } catch (_) {}
+                return;
+            }
+            await startHomeAloneMusic();
+        }
+
+        document.addEventListener('pointerdown', unlockAudioOnFirstGesture, { once: true, passive: true });
+        document.addEventListener('touchstart', unlockAudioOnFirstGesture, { once: true, passive: true });
+
+        /* ==========================================================================
+           1B. ROTATING HERO ROMANTIC WHISPER SUB-CAPTION
+           ========================================================================== */
+        const heroWhispers = [
+            "“Twelve months, twelve stars, one heart that never stopped choosing you, Maya.”",
+            "“Under every December light, my favorite wish is still the sound of your laugh.”",
+            "“On 12/12, all roads lead softly back to the warmth of your hand in mine.”",
+            "“Even the brightest Christmas evening feels incomplete until you are beside me.”"
+        ];
+        let whisperIndex = 0;
+        setInterval(() => {
+            const whisperEl = document.getElementById('heroWhisper');
+            if (!whisperEl || document.hidden) return;
+            whisperEl.classList.add('opacity-0');
+            setTimeout(() => {
+                whisperIndex = (whisperIndex + 1) % heroWhispers.length;
+                whisperEl.textContent = heroWhispers[whisperIndex];
+                whisperEl.classList.remove('opacity-0');
+            }, 450);
+        }, 5500);
+
+        /* ==========================================================================
+           2. TWELVE ROMAN NUMERAL FLIP CARDS (I TO XII)
+           ========================================================================== */
+        const twelveReasons = [
+            { roman: "I", title: "Winter Turned Warm", poetics: "Your presence turns even the coldest December night into the safest, sweetest candlelit home, Maya." },
+            { roman: "II", title: "Your Gentle Grace", poetics: "You carry a rare tenderness that makes everyone around you feel seen, understood, and deeply cherished." },
+            { roman: "III", title: "Our Quiet Sanctuary", poetics: "Beside you is the only place in this noisy world where my restless heart finally feels completely at peace." },
+            { roman: "IV", title: "Unspoken Magic", poetics: "A single glance from you across a crowded room says more than a thousand holiday wishes ever could." },
+            { roman: "V", title: "Golden Memories", poetics: "Every song, every late-night drive, and every shared laugh still glows with the warmth of your voice." },
+            { roman: "VI", title: "Sparkle in Your Eyes", poetics: "Every twinkling Christmas light across the city reminds me of the unmistakable magic in your eyes." },
+            { roman: "VII", title: "How You Inspire Me", poetics: "Loving you pushes me to become a more patient, thoughtful, and devoted man every single day." },
+            { roman: "VIII", title: "Your Sincere Heart", poetics: "Even in our spirited moments, your honesty and depth remind me how passionately you care about what is real." },
+            { roman: "IX", title: "Unfinished Seasons", poetics: "Every winter walk and future horizon I picture feels unfinished unless your hand is resting inside mine." },
+            { roman: "X", title: "Lessons in Silence", poetics: "Time apart taught me to listen deeper, love softer, and never take a single heartbeat with you for granted." },
+            { roman: "XI", title: "True North", poetics: "No matter how far the days drift, my heart always gravitates back to you like a compass finding home." },
+            { roman: "XII", title: "My Only 12/12 Wish", poetics: "My only wish on 12/12 and beneath the Christmas tree is you—wholeheartedly, gently, and forever, Maya." }
+        ];
+
+        const reasonsGrid = document.getElementById('reasonsGrid');
+        const revealedSet = new Set();
+
+        twelveReasons.forEach((item, index) => {
+            const cardWrapper = document.createElement('div');
+            cardWrapper.className = 'flip-card h-56 sm:h-60 perspective-1000 cursor-pointer group';
+            cardWrapper.onclick = () => revealReasonCard(cardWrapper, index);
+
+            cardWrapper.innerHTML = `
+                <div class="flip-card-inner">
+                    <div class="flip-card-front velvet-card group-hover:border-gold-400/70 p-7 flex flex-col items-center justify-between transition-colors duration-200">
+                        <span class="text-xs tracking-[0.3em] text-gold-400/80 uppercase">Reason</span>
+                        <div class="font-serif text-5xl sm:text-6xl gold-foil font-semibold tracking-wider">
+                            ${item.roman}
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-serif text-xl text-blush-50 tracking-wide">${item.title}</h3>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-gold-400/80 mt-2 group-hover:text-gold-200 transition-colors">
+                                <span>Tap to Unveil</span>
+                                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-burgundy-700 via-burgundy-800 to-burgundy-950 border border-gold-400 p-7 flex flex-col items-center justify-center text-center">
+                        <span class="font-serif italic text-gold-400 text-lg mb-2">${item.roman} • ${item.title}</span>
+                        <div class="w-12 ornament-line mb-3"></div>
+                        <p class="font-serif text-lg sm:text-xl text-blush-50 leading-relaxed">
+                            “${item.poetics}”
+                        </p>
+                    </div>
+                </div>
+            `;
+            reasonsGrid.appendChild(cardWrapper);
+        });
+
+        lucide.createIcons();
+
+        function revealReasonCard(cardEl, idx) {
+            cardEl.classList.toggle('flipped');
+            if (isMusicPlaying && !hasExactSongLoaded()) {
+                triggerChorusOrchestraStep({
+                    f: 659.25,
+                    d: 0.45,
+                    choir: [392.00, 493.88, 659.25],
+                    strings: [261.63, 392.00],
+                    vowel: 'ah'
+                });
+            }
+            if (!revealedSet.has(idx)) {
+                revealedSet.add(idx);
+                document.getElementById('revealedCount').textContent = revealedSet.size;
+            }
+        }
+
+        /* ==========================================================================
+           2B. THREE SEALED CHRISTMAS & 12/12 ENVELOPES
+           ========================================================================== */
+        function toggleEnvelope(cardEl) {
+            const isOpening = !cardEl.classList.contains('open');
+            cardEl.classList.toggle('open');
+            const promptEl = cardEl.querySelector('.envelope-prompt');
+            if (promptEl) {
+                promptEl.textContent = isOpening ? 'Sealed with love • Tap to fold' : 'Tap to break wax seal';
+            }
+            if (isOpening && isMusicPlaying && !hasExactSongLoaded()) {
+                triggerChorusOrchestraStep({
+                    f: 783.99,
+                    d: 0.5,
+                    choir: [261.63, 392.00, 493.88, 783.99],
+                    strings: [261.63, 392.00, 523.25],
+                    vowel: 'ah'
+                });
+            }
+        }
+
+        function spawnPointerSparkles(x, y) {
+            const now = performance.now();
+            if (now - lastSparkleSpawn < 32) return;
+            lastSparkleSpawn = now;
+        function handleMayaYes() {
+            if (isMusicPlaying && !hasExactSongLoaded()) {
+                triggerChorusOrchestraStep({
+                    f: 1046.50,
+                    d: 0.95,
+                    choir: [261.63, 329.63, 392.00, 523.25, 783.99],
+                    strings: [130.81, 261.63, 392.00, 523.25],
+                    horn: [130.81, 196.00],
+                    harp: [261.63, 329.63, 392.00, 523.25, 659.25],
+                    vowel: 'ah'
+                });
+            }
+            document.getElementById('proposalView').classList.add('hidden');
+            document.getElementById('celebrationView').classList.remove('hidden');
+            triggerCanvasCelebrationBurst();
+        }
+        }
+
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                spawnPointerSparkles(e.clientX, e.clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches[0]) {
+                spawnPointerSparkles(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                spawnPointerSparkles(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        function triggerCanvasCelebrationBurst() {
+            const palette = ['#E5C17B', '#F3E5AB', '#FBF5DF', '#F8E8EC', '#821431'];
+            for (let i = 0; i < 130; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 440 + 140;
+                burstParticles.push({
+                    x: logicalWidth * 0.5,
+                    y: logicalHeight * 0.52,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 180,
+                    size: Math.random() * 9 + 6,
+                    color: palette[i % palette.length],
+                    kind: i % 4 === 0 ? 'star' : (i % 4 === 1 ? 'snow' : (i % 4 === 2 ? 'heart' : 'petal')),
+                    alpha: 1,
+                    rotation: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 5
+                });
+            }
+        }
+
+        function drawHeartPath(c, size) {
+            c.beginPath();
+            const top = size * 0.3;
+            c.moveTo(0, top);
+            c.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, top);
+            c.bezierCurveTo(-size / 2, (size + top) / 2, 0, (size + top) / 1.4, 0, size);
+            c.bezierCurveTo(0, (size + top) / 1.4, size / 2, (size + top) / 2, size / 2, top);
+            c.bezierCurveTo(size / 2, 0, 0, 0, 0, top);
+            c.closePath();
+            c.fill();
+        }
+
+        function renderMasterLoop(now) {
+            requestAnimationFrame(renderMasterLoop);
+            if (!isTabVisible) {
+                lastFrameTime = now;
+                return;
+            }
+
+            const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+            lastFrameTime = now;
+
+            ctx.clearRect(0, 0, logicalWidth, logicalHeight);
+
+            for (let i = 0; i < ambientParticles.length; i++) {
+                const p = ambientParticles[i];
+                p.wobblePhase += dt * 1.45;
+                const sway = p.isForeground ? 20 : 12;
+                p.x += (p.vx + Math.sin(p.wobblePhase) * sway) * dt;
+                p.y += p.vy * dt;
+                p.angle += p.spin * dt;
+
+                if (p.y < -30) p.y = logicalHeight + 30;
+                if (p.y > logicalHeight + 30) p.y = -30;
+                if (p.x < -30) p.x = logicalWidth + 30;
+                if (p.x > logicalWidth + 30) p.x = -30;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.translate(p.x, p.y);
+
+                if (p.type === 'goldSnow') {
+                    ctx.rotate(p.angle);
+                    ctx.drawImage(goldSnowSprite, -p.size * 0.5, -p.size * 0.5, p.size, p.size);
+                } else if (p.type === 'pearlSnow') {
+                    ctx.rotate(p.angle);
+                    ctx.drawImage(pearlSnowSprite, -p.size * 0.5, -p.size * 0.5, p.size, p.size);
+                } else if (p.type === 'bokeh') {
+                    ctx.fillStyle = p.bokehHue;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (p.type === 'dust') {
+                    ctx.fillStyle = '#FBF5DF';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = '#821431';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            if (interactiveSparkles.length > 0) {
+                for (let i = interactiveSparkles.length - 1; i >= 0; i--) {
+                    const s = interactiveSparkles[i];
+                    s.x += s.vx * dt;
+                    s.y += s.vy * dt;
+                    s.rotation += s.spin * dt;
+                    s.alpha -= 1.35 * dt;
+
+                    if (s.alpha <= 0.02) {
+                        interactiveSparkles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = s.alpha;
+                    ctx.translate(s.x, s.y);
+                    ctx.rotate(s.rotation);
+                    const sprite = s.kind === 'star' ? starSprite : goldSnowSprite;
+                    ctx.drawImage(sprite, -s.size * 0.5, -s.size * 0.5, s.size, s.size);
+                    ctx.restore();
+                }
+            }
+
+            if (burstParticles.length > 0) {
+                for (let i = burstParticles.length - 1; i >= 0; i--) {
+                    const b = burstParticles[i];
+                    b.x += b.vx * dt;
+                    b.y += b.vy * dt;
+                    b.vy += 560 * dt;
+                    b.vx *= 0.99;
+                    b.rotation += b.spin * dt;
+                    b.alpha -= 0.4 * dt;
+
+                    if (b.alpha <= 0.01) {
+                        burstParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = b.alpha;
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate(b.rotation);
+                    ctx.fillStyle = b.color;
+
+                    if (b.kind === 'star') {
+                        ctx.drawImage(starSprite, -b.size, -b.size, b.size * 2, b.size * 2);
+                    } else if (b.kind === 'snow') {
+                        ctx.drawImage(goldSnowSprite, -b.size, -b.size, b.size * 2, b.size * 2);
+                    } else if (b.kind === 'heart') {
+                        drawHeartPath(ctx, b.size * 1.4);
+                    } else {
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, b.size, b.size * 0.5, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            isTabVisible = !document.hidden;
+            if (isTabVisible) {
+                lastFrameTime = performance.now();
+            }
+        });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                resizeCanvas();
+                initAmbientParticles();
+            }, 150);
+        });
+
+        window.onload = () => {
+            resizeCanvas();
+            initAmbientParticles();
+            const params = new URLSearchParams(window.location.search);
+            const directSongUrl = params.get('song');
+            if (directSongUrl) {
+                const customTitle = params.get('title') || 'Somewhere in My Memory';
+                loadExactAudioSource(directSongUrl, customTitle, false);
+            }
+            lastFrameTime = performance.now();
+            requestAnimationFrame(renderMasterLoop);
+        };
+    </script>
+</body>
+</html>
